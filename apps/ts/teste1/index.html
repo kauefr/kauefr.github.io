@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>OKLCH Hue Circle</title>
+
+    <style>
+      @import url("../src/tokens.css");
+      body {
+        background: linear-gradient(
+          to right in oklch,
+          var(--cor-80-vermelho-10),
+          var(--cor-80-amarelo-10)
+        );
+      }
+      .controls {
+        display: flex;
+        flex-direction: column;
+        width: 500px;
+        margin-bottom: 20px;
+      }
+
+      .control {
+        display: grid;
+        grid-template-columns: 80px 1fr 60px;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .palette {
+        display: grid;
+        grid-template-columns: repeat(12, 50px);
+        gap: 5px;
+      }
+
+      .color {
+        width: 50px;
+        aspect-ratio: 1;
+        background: oklch(var(--l) var(--c) var(--h));
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="controls">
+      <div class="control">
+        <label for="lightness">L</label>
+        <input
+          id="lightness"
+          type="range"
+          min="0"
+          max="100"
+          step="0.1"
+          value="75"
+        />
+        <output id="lightness-value">75%</output>
+      </div>
+
+      <div class="control">
+        <label for="chroma">C</label>
+        <input
+          id="chroma"
+          type="range"
+          min="0"
+          max="0.37"
+          step="0.01"
+          value="0.12"
+        />
+        <output id="chroma-value">0.12</output>
+      </div>
+    </div>
+
+    <div class="palette">
+      <div class="color" style="--h: 0deg"></div>
+      <div class="color" style="--h: 10deg"></div>
+      <div class="color" style="--h: 20deg"></div>
+      <div class="color" style="--h: 30deg"></div>
+      <div class="color" style="--h: 40deg"></div>
+      <div class="color" style="--h: 50deg"></div>
+      <div class="color" style="--h: 60deg"></div>
+      <div class="color" style="--h: 70deg"></div>
+      <div class="color" style="--h: 80deg"></div>
+      <div class="color" style="--h: 90deg"></div>
+      <div class="color" style="--h: 100deg"></div>
+      <div class="color" style="--h: 110deg"></div>
+      <div class="color" style="--h: 120deg"></div>
+      <div class="color" style="--h: 130deg"></div>
+      <div class="color" style="--h: 140deg"></div>
+      <div class="color" style="--h: 150deg"></div>
+      <div class="color" style="--h: 160deg"></div>
+      <div class="color" style="--h: 170deg"></div>
+      <div class="color" style="--h: 180deg"></div>
+      <div class="color" style="--h: 190deg"></div>
+      <div class="color" style="--h: 200deg"></div>
+      <div class="color" style="--h: 210deg"></div>
+      <div class="color" style="--h: 220deg"></div>
+      <div class="color" style="--h: 230deg"></div>
+      <div class="color" style="--h: 240deg"></div>
+      <div class="color" style="--h: 250deg"></div>
+      <div class="color" style="--h: 260deg"></div>
+      <div class="color" style="--h: 270deg"></div>
+      <div class="color" style="--h: 280deg"></div>
+      <div class="color" style="--h: 290deg"></div>
+      <div class="color" style="--h: 300deg"></div>
+      <div class="color" style="--h: 310deg"></div>
+      <div class="color" style="--h: 320deg"></div>
+      <div class="color" style="--h: 330deg"></div>
+      <div class="color" style="--h: 340deg"></div>
+      <div class="color" style="--h: 350deg"></div>
+    </div>
+
+    <script>
+      const lightness = document.querySelector("#lightness");
+      const chroma = document.querySelector("#chroma");
+
+      const lightnessValue = document.querySelector("#lightness-value");
+      const chromaValue = document.querySelector("#chroma-value");
+
+      function updateColors() {
+        document.documentElement.style.setProperty(
+          "--l",
+          `${lightness.value}%`,
+        );
+
+        document.documentElement.style.setProperty("--c", chroma.value);
+
+        lightnessValue.value = `${lightness.value}%`;
+        chromaValue.value = chroma.value;
+      }
+
+      lightness.addEventListener("input", updateColors);
+      chroma.addEventListener("input", updateColors);
+
+      updateColors();
+    </script>
+  </body>
+</html>
+<!-- <!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Teste 1</title>
+    <script type="module" src="teste1.ts"></script>
+  </head>
+  <body>
+    <p>Teste 1</p>
+    <componente-a></componente-a>
+    <tabela-selic rows='["José", "Maria", "João"]'></tabela-selic>
+  </body>
+</html> -->

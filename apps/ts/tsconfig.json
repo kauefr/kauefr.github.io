@@ -20,5 +20,6 @@
     "erasableSyntaxOnly": false,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src", "app-dispatcher"]
+  "include": ["**/*.ts"],
+  "exclude": ["node_modules"]
 }

@@ -1,0 +1,57 @@
+/* Hue angles */
+:root {
+  --hue-vermelho: 29.23;
+  --hue-amarelo: 109.77;
+}
+
+:root {
+  --cor-60-vermelho-03: oklch(0.6 0.03 var(--hue-vermelho));
+  --cor-60-vermelho-10: oklch(0.6 0.1 var(--hue-vermelho));
+  --cor-60-vermelho-24: oklch(0.6 0.24 var(--hue-vermelho));
+
+  --cor-80-vermelho-10: oklch(0.8 0.1 var(--hue-vermelho));
+
+  --cor-60-amarelo-03: oklch(0.6 0.03 var(--hue-amarelo));
+  --cor-60-amarelo-10: oklch(0.6 0.1 var(--hue-amarelo));
+  --cor-60-amarelo-13: oklch(0.6 0.13 var(--hue-amarelo));
+
+  --cor-80-amarelo-10: oklch(0.8 0.1 var(--hue-amarelo));
+}
+
+:root {
+  --color-p-102-8-c: #39418a;
+  --color-p-50-15-c: #742329;
+  --color-p-17-1-c: #f5e0c1;
+}
+
+:root {
+  /* Picos de Chroma em ordem de luminosidade */
+  --azul: oklch(0.452014 0.313214 264.052);
+  --vermelho: oklch(0.628 0.2577 29.23);
+  --magenta: oklch(0.7017 0.3225 328.36);
+  --verde: oklch(0.86644 0.294827 142.4953);
+  --ciano: oklch(0.905399 0.15455 194.7689);
+  --amarelo: oklch(0.968 0.211 109.77);
+
+  /*
+  Intervalos interessantes
+  (0.69 0.16 240.94) a (0.69 0.16 60.76) Chroma 0.16 cores escuras
+  (0.79 0.16 66.05) (0.79 0.16 167.49) Cores claras*
+  (~0.75 0.127 0-360) Maior Chroma com círculo equiluminoso
+  Outros cículos
+  (0.71-0.76 0.12 0-360)
+  (0.65-0.78 0.11 0-360)
+  (0.59-0.80 0.10 0-360)
+  (0.53-0.81 0.09 0-360)
+  * em geral L = 0 + 6c para escuro e L = 100% - 2c para claro (0 <= c <= 0.12)
+
+  Luminosidade de maior Chroma por Hue
+  0.45 0.30 265 azul
+  0.62 0.25 029 vermelho
+  0.70 0.32 328 magenta
+  0.81 0.17 075 laranja
+  0.86 0.28 142 verde
+  0.90 0.15 195 ciano
+  0.96 0.20 110 amarelo
+  */
+}
