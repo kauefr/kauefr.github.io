@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>OKLCH Hue Circle</title>
+
+    <style>:root{--hue-vermelho:29.23;--hue-amarelo:109.77;--cor-60-vermelho-03:oklch(.6 .03 var(--hue-vermelho));--cor-60-vermelho-10:oklch(.6 .1 var(--hue-vermelho));--cor-60-vermelho-24:oklch(.6 .24 var(--hue-vermelho));--cor-80-vermelho-10:oklch(.8 .1 var(--hue-vermelho));--cor-60-amarelo-03:oklch(.6 .03 var(--hue-amarelo));--cor-60-amarelo-10:oklch(.6 .1 var(--hue-amarelo));--cor-60-amarelo-13:oklch(.6 .13 var(--hue-amarelo));--cor-80-amarelo-10:oklch(.8 .1 var(--hue-amarelo));--color-p-102-8-c:#39418a;--color-p-50-15-c:#742329;--color-p-17-1-c:#f5e0c1;--azul:oklch(45.2014% .313214 264.052);--vermelho:oklch(62.8% .2577 29.23);--magenta:oklch(70.17% .3225 328.36);--verde:oklch(86.644% .294827 142.495);--ciano:oklch(90.5399% .15455 194.769);--amarelo:oklch(96.8% .211 109.77)}body{background:linear-gradient(to right in oklch, var(--cor-80-vermelho-10), var(--cor-80-amarelo-10))}.controls{flex-direction:column;width:500px;margin-bottom:20px;display:flex}.control{grid-template-columns:80px 1fr 60px;align-items:center;gap:10px;display:grid}.palette{grid-template-columns:repeat(12,50px);gap:5px;display:grid}.color{aspect-ratio:1;background:oklch(var(--l) var(--c) var(--h));width:50px}</style>
+  </head>
+
+  <body>
+    <div class="controls">
+      <div class="control">
+        <label for="lightness">L</label>
+        <input
+          id="lightness"
+          type="range"
+          min="0"
+          max="100"
+          step="0.1"
+          value="75"
+        />
+        <output id="lightness-value">75%</output>
+      </div>
+
+      <div class="control">
+        <label for="chroma">C</label>
+        <input
+          id="chroma"
+          type="range"
+          min="0"
+          max="0.37"
+          step="0.01"
+          value="0.12"
+        />
+        <output id="chroma-value">0.12</output>
+      </div>
+    </div>
+
+    <div class="palette">
+      <div class="color" style="--h: 0deg"></div>
+      <div class="color" style="--h: 10deg"></div>
+      <div class="color" style="--h: 20deg"></div>
+      <div class="color" style="--h: 30deg"></div>
+      <div class="color" style="--h: 40deg"></div>
+      <div class="color" style="--h: 50deg"></div>
+      <div class="color" style="--h: 60deg"></div>
+      <div class="color" style="--h: 70deg"></div>
+      <div class="color" style="--h: 80deg"></div>
+      <div class="color" style="--h: 90deg"></div>
+      <div class="color" style="--h: 100deg"></div>
+      <div class="color" style="--h: 110deg"></div>
+      <div class="color" style="--h: 120deg"></div>
+      <div class="color" style="--h: 130deg"></div>
+      <div class="color" style="--h: 140deg"></div>
+      <div class="color" style="--h: 150deg"></div>
+      <div class="color" style="--h: 160deg"></div>
+      <div class="color" style="--h: 170deg"></div>
+      <div class="color" style="--h: 180deg"></div>
+      <div class="color" style="--h: 190deg"></div>
+      <div class="color" style="--h: 200deg"></div>
+      <div class="color" style="--h: 210deg"></div>
+      <div class="color" style="--h: 220deg"></div>
+      <div class="color" style="--h: 230deg"></div>
+      <div class="color" style="--h: 240deg"></div>
+      <div class="color" style="--h: 250deg"></div>
+      <div class="color" style="--h: 260deg"></div>
+      <div class="color" style="--h: 270deg"></div>
+      <div class="color" style="--h: 280deg"></div>
+      <div class="color" style="--h: 290deg"></div>
+      <div class="color" style="--h: 300deg"></div>
+      <div class="color" style="--h: 310deg"></div>
+      <div class="color" style="--h: 320deg"></div>
+      <div class="color" style="--h: 330deg"></div>
+      <div class="color" style="--h: 340deg"></div>
+      <div class="color" style="--h: 350deg"></div>
+    </div>
+
+    <script>
+      const lightness = document.querySelector("#lightness");
+      const chroma = document.querySelector("#chroma");
+
+      const lightnessValue = document.querySelector("#lightness-value");
+      const chromaValue = document.querySelector("#chroma-value");
+
+      function updateColors() {
+        document.documentElement.style.setProperty(
+          "--l",
+          `${lightness.value}%`,
+        );
+
+        document.documentElement.style.setProperty("--c", chroma.value);
+
+        lightnessValue.value = `${lightness.value}%`;
+        chromaValue.value = chroma.value;
+      }
+
+      lightness.addEventListener("input", updateColors);
+      chroma.addEventListener("input", updateColors);
+
+      updateColors();
+    </script>
+  </body>
+</html>
+<!-- <!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Teste 1</title>
+    <script type="module" src="teste1.ts"></script>
+  </head>
+  <body>
+    <p>Teste 1</p>
+    <componente-a></componente-a>
+    <tabela-selic rows='["José", "Maria", "João"]'></tabela-selic>
+  </body>
+</html> -->
