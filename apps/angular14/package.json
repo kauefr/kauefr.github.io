@@ -1,14 +1,24 @@
 {
   "name": "angular14",
   "version": "0.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=16.10.0"
+  },
   "scripts": {
     "ng": "ng",
+    "check:node": "node ../../tools/check-node.mjs",
+    "preinstall": "node ../../tools/check-node.mjs",
+    "preng": "npm run check:node",
+    "prestart": "npm run check:node",
     "start": "ng serve",
+    "prebuild": "npm run check:node",
     "build": "ng build",
+    "prewatch": "npm run check:node",
     "watch": "ng build --watch --configuration development",
+    "pretest": "npm run check:node",
     "test": "ng test"
   },
-  "private": true,
   "dependencies": {
     "@angular/animations": "^14.2.0",
     "@angular/common": "^14.2.0",

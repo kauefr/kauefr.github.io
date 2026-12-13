@@ -3,11 +3,19 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "scripts": {
     "dev": "vite",
+    "check:node": "node ../../tools/check-node.mjs",
+    "preinstall": "node ../../tools/check-node.mjs",
+    "predev": "npm run check:node",
+    "prebuild": "npm run check:node",
     "build": "tsc && vite build",
     "build:dispatcher": "tsc && vite build --config app-dispatcher/vite.config.js",
     "build:all": "npm run build:dispatcher && npm run build",
+    "prepreview": "npm run check:node",
     "preview": "vite preview"
   },
   "devDependencies": {
